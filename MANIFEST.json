@@ -1,0 +1,53 @@
+{
+  "schema": "lean-libdc-source-bundle.v1",
+  "publishable": false,
+  "profile": "lean",
+  "component": {
+    "name": "libdivecomputer",
+    "version": "v0.9.0-94-g0194f09d91c8",
+    "licence": "LGPL-2.1-or-later",
+    "linking": "dynamic",
+    "modified": false
+  },
+  "tarballSha256": "2cb509e3cf411e7b6d80835eba9684a5b7a44c69a3e6f81f5b6835f39b6a7d8b",
+  "copyingSha256": "36b6d3fa47916943fd5fec313c584784946047ec1337a78b440e5992cb595f89",
+  "androidNdkRevision": "28.2.13676358",
+  "appRelease": null,
+  "files": [
+    {
+      "path": "BUILD-FROM-BUNDLE.sh",
+      "sha256": "0ea49d933416ca0f212af1ca50dae4f51778f2469d7ecfbb46e6f526a0a6dd5a",
+      "size": 6573
+    },
+    {
+      "path": "BUILD-RECIPE.json",
+      "sha256": "758e6bbd461c65869dc7be8edad7a33a06901fe452f2cfda1ebdd96f552d69b7",
+      "size": 4506
+    },
+    {
+      "path": "COPYING",
+      "sha256": "36b6d3fa47916943fd5fec313c584784946047ec1337a78b440e5992cb595f89",
+      "size": 26434
+    },
+    {
+      "path": "NOTICE.txt",
+      "sha256": "99ffa7277894029ffc32cf853aa00f4ba401cf3989eb57bd1983ae88895f70e9",
+      "size": 2195
+    },
+    {
+      "path": "RELINK_INSTRUCTIONS.md",
+      "sha256": "d5ae2860ab0d18db8cef1f62269acfb7b1f43b0003c4c301e801e394b0af2a8b",
+      "size": 3812
+    },
+    {
+      "path": "SOURCE-OFFER.txt",
+      "sha256": "96d25d8da0f13d0e4f088560379d497941f6da7a9e8a19fff092587f4217a719",
+      "size": 1843
+    },
+    {
+      "path": "source/libdivecomputer-0.9.0-94-g0194f09d91c8.tar.gz",
+      "sha256": "2cb509e3cf411e7b6d80835eba9684a5b7a44c69a3e6f81f5b6835f39b6a7d8b",
+      "size": 450642
+    }
+  ]
+}

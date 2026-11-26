@@ -1,0 +1,21 @@
+*** DRY RUN: NOT PUBLISHED. This bundle has not been approved for distribution and must not be distributed. ***
+
+WRITTEN OFFER FOR THE CORRESPONDING SOURCE OF LIBDIVECOMPUTER (LGPL-2.1, section 6)
+
+The app published by DanBlue Labs loads the library libdivecomputer 0.9.0-94-g0194f09d91c8, licensed under the GNU Lesser General Public License, version 2.1 or (at your option) any later version (LGPL-2.1-or-later). The library is a separate shared object (libdivecomputer.so) that the app loads at run time; it is used without modification.
+
+Library version: v0.9.0-94-g0194f09d91c8 (commit 0194f09d91c850b18480e73a9fa7b276c926043c).
+Source archive in this bundle: source/libdivecomputer-0.9.0-94-g0194f09d91c8.tar.gz (SHA-256 2cb509e3cf411e7b6d80835eba9684a5b7a44c69a3e6f81f5b6835f39b6a7d8b).
+
+Online: the complete source archive, SHA-256 checksums and relinking instructions are available at
+  https://danbluelabs.de/opensource/libdivecomputer
+
+By e-mail: alternatively, the source can be requested from opensource@danbluelabs.de for no more than the cost of physically performing the distribution (shipping and medium). This offer is valid for at least 3 years from the time you acquired or downloaded the app.
+
+German text of the offer as published in the app's legal notice:
+
+  Das vollständige Quelltextarchiv, Prüfsummen (SHA-256) und Relinking-Instruktionen stehen unter folgendem Link dauerhaft bereit: https://danbluelabs.de/opensource/libdivecomputer
+
+  Alternativ kann der Quellcode gegen Erstattung der reinen Versand- und Datenträgerkosten per E-Mail an opensource@danbluelabs.de angefordert werden. Dieses Angebot gilt für die Dauer von mindestens drei Jahren ab dem Zeitpunkt des Erwerbs bzw. des Downloads der App.
+
+BUILD-FROM-BUNDLE.sh rebuilds the library; RELINK_INSTRUCTIONS.md describes how to replace it in the app.

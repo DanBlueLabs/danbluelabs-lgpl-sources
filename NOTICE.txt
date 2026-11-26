@@ -1,0 +1,44 @@
+LIBDIVECOMPUTER NOTICE
+
+The app published by DanBlue Labs uses libdivecomputer, an open-source library for communicating with dive computers.
+
+  Library:    libdivecomputer v0.9.0-94-g0194f09d91c8 (development revision 0.10.0-devel, committed 2026-11-16;
+              94 commits after release v0.9.0, no later release exists)
+  Revision:   commit 0194f09d91c850b18480e73a9fa7b276c926043c
+  Source:     https://github.com/libdivecomputer/libdivecomputer/archive/0194f09d91c850b18480e73a9fa7b276c926043c.tar.gz
+              SHA-256 2cb509e3cf411e7b6d80835eba9684a5b7a44c69a3e6f81f5b6835f39b6a7d8b
+  Licence:    GNU Lesser General Public License, version 2.1 or (at your option) any later version
+              (SPDX: LGPL-2.1-or-later)
+
+The library is used unmodified. It is linked dynamically: it is shipped as the separate shared object
+libdivecomputer.so inside the app package and is loaded at run time by the app's own native bridge library, which
+is a different shared object. The library is not copied into that bridge.
+
+The full text of the licence is in the file COPYING (GNU Lesser General Public License, Version 2.1, February 1999).
+The complete corresponding source code of the library is source/libdivecomputer-0.9.0-94-g0194f09d91c8.tar.gz. SOURCE-OFFER.txt states
+the written offer; BUILD-FROM-BUNDLE.sh and RELINK_INSTRUCTIONS.md describe how to rebuild and replace the library.
+
+COPYRIGHT
+
+The library's source files carry the following copyright holders. The notices in the individual source files in
+the bundled source are authoritative.
+
+  Jef Driesen
+  Jef Driesen, David Carron
+  Jan Matoušek, Jef Driesen
+  Ryan Gardner, Jef Driesen
+  Linus Torvalds
+  John Van Ostrand
+  Janice McLaughlin
+  Anton Lundin
+
+PUBLIC-DOMAIN COMPONENTS
+
+Two files of the library, src/aes.c and src/aes.h, are not covered by the LGPL: they state that they are released
+into the public domain under the Unlicense, as written in those files.
+
+NO WARRANTY
+
+This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for
+more details.
