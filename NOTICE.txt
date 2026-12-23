@@ -1,6 +1,6 @@
 LIBDIVECOMPUTER NOTICE
 
-The app published by DanBlue Labs uses libdivecomputer, an open-source library for communicating with dive computers.
+The app published by DanBlueLabs uses libdivecomputer, an open-source library for communicating with dive computers.
 
   Library:    libdivecomputer v0.9.0-94-g0194f09d91c8 (development revision 0.10.0-devel, committed 2026-11-16;
               94 commits after release v0.9.0, no later release exists)
@@ -10,13 +10,17 @@ The app published by DanBlue Labs uses libdivecomputer, an open-source library f
   Licence:    GNU Lesser General Public License, version 2.1 or (at your option) any later version
               (SPDX: LGPL-2.1-or-later)
 
-The library is used unmodified. It is linked dynamically: it is shipped as the separate shared object
-libdivecomputer.so inside the app package and is loaded at run time by the app's own native bridge library, which
-is a different shared object. The library is not copied into that bridge.
+The library is used unmodified, and the app links it dynamically on both platforms:
+
+  Android:    the separate shared object libdivecomputer.so inside the app package. The app's own native bridge
+              library, which is a different shared object, loads it at run time. The library is not copied into it.
+  iOS:        the separate framework Frameworks/libdivecomputer.framework inside the app, loaded at run time. The
+              library is not copied into the app's own binary.
 
 The full text of the licence is in the file COPYING (GNU Lesser General Public License, Version 2.1, February 1999).
 The complete corresponding source code of the library is source/libdivecomputer-0.9.0-94-g0194f09d91c8.tar.gz. SOURCE-OFFER.txt states
-the written offer; BUILD-FROM-BUNDLE.sh and RELINK_INSTRUCTIONS.md describe how to rebuild and replace the library.
+the written offer; BUILD-FROM-BUNDLE.sh and RELINK_INSTRUCTIONS.md describe how to rebuild and replace the library on
+Android, ios/BUILD-FROM-BUNDLE-ios.sh and ios/RELINK_INSTRUCTIONS.md on iOS.
 
 COPYRIGHT
 

@@ -1,7 +1,8 @@
 # libdivecomputer: corresponding source
 
-The Android app by DanBlue Labs loads libdivecomputer as a separate shared object (`libdivecomputer.so`). This
-repository holds what is needed to obtain, rebuild and replace that library. It does not hold the app's own code.
+The Android and iOS apps by DanBlueLabs load libdivecomputer as a separate, dynamically linked library:
+`libdivecomputer.so` on Android and `libdivecomputer.framework` on iOS. This repository holds what is needed to
+obtain, rebuild and replace that library. It does not hold the apps' own code.
 
 ## Version
 
@@ -11,9 +12,11 @@ repository holds what is needed to obtain, rebuild and replace that library. It 
 - Source archive `source/libdivecomputer-0.9.0-94-g0194f09d91c8.tar.gz`, SHA-256
   `2cb509e3cf411e7b6d80835eba9684a5b7a44c69a3e6f81f5b6835f39b6a7d8b`
 - Licence: LGPL-2.1-or-later (`LICENSE`, identical to `COPYING`)
-- Modifications: none. The library is built unmodified; there are no patches.
+- Modifications: none. The library is built unmodified for both platforms; there are no patches.
 
-## Rebuild
+`SHA256SUMS` lists every file. `SOURCE-OFFER.txt` is the written offer.
+
+## Android
 
 Needs the Android NDK revision named in `BUILD-RECIPE.json`, plus tar, make, python3, autoconf, automake and libtool.
 
@@ -25,7 +28,17 @@ bash BUILD-FROM-BUNDLE.sh                 # all ABIs; or: --abi arm64-v8a
 To build a modified library, edit the unpacked source under `work/src/` and run
 `bash BUILD-FROM-BUNDLE.sh --keep-source`.
 
-## Replace the library in the app
+To replace it in the app see `RELINK_INSTRUCTIONS.md`: put the rebuilt `libdivecomputer.so` of your device's ABI into a
+copy of the app package, align it, sign it with your own key and install it.
 
-See `RELINK_INSTRUCTIONS.md`: put the rebuilt `libdivecomputer.so` of your device's ABI into a copy of the app
-package, align it, sign it with your own key and install it.
+## iOS
+
+Needs macOS with Xcode, plus autoconf, automake and libtool. `ios/README.md` names the Xcode version and the SHA-256 of
+the released framework.
+
+```
+bash ios/BUILD-FROM-BUNDLE-ios.sh                # unmodified, as released
+bash ios/BUILD-FROM-BUNDLE-ios.sh --keep-source  # after you edited work/src/
+```
+
+To replace it in the app see `ios/RELINK_INSTRUCTIONS.md`, which also names the limits Apple's signing sets.

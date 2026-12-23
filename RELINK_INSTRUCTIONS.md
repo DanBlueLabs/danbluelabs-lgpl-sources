@@ -1,4 +1,6 @@
-# Rebuild and replace libdivecomputer in the app
+# Rebuild and replace libdivecomputer in the Android app
+
+For the iOS app see `ios/RELINK_INSTRUCTIONS.md`.
 
 These instructions are for a recipient who wants to modify libdivecomputer and run the app with the modified library.
 They describe accepted general Android practice; they are not legal advice.
