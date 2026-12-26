@@ -10,7 +10,7 @@ MIN_IOS=16.0
 NAME=libdivecomputer
 BUNDLE_ID=de.danbluelabs.libdivecomputer
 # The framework binary of the released app, before Xcode signed it (README.md).
-RELEASED_SHA256=19d41fcadf82dd1c7b823a3a89de2a83ef9fe20ae73aa29e8325c99c37db7ac9
+RELEASED_SHA256=3bde09af16e619846c0d67c9e2f3cf9955b7e0f92cc71c66dd7cb04ba75e4d4f
 RELEASED_XCODE="Xcode 27.3 Build version 27C47"
 while [ $# -gt 0 ]; do
 	case "$1" in
@@ -53,10 +53,14 @@ export ZERO_AR_DATE=1
 	--without-libusb --without-hidapi --without-bluez )
 make -C "$build" -j"$(sysctl -n hw.ncpu)" install
 version="$(sed -n 's/^#define DC_VERSION "\([0-9.]*\).*/\1/p' "$out/include/libdivecomputer/version.h")"
+# The library's own export list without the firmware updates, which the app never calls. The linker drops what nothing
+# can reach any more, the AES code among it.
+exports="$build/exports.txt"
+grep -vE '^$|_device_fwupdate$' "$src/src/libdivecomputer.symbols" | sed 's/^/_/' >"$exports"
 fw="$out/$NAME.framework"
 mkdir -p "$fw/Headers"
 xcrun --sdk iphoneos clang -dynamiclib -arch arm64 -isysroot "$sdk" "-mios-version-min=$MIN_IOS" \
-	-Wl,-all_load -Wl,-S "$out/lib/libdivecomputer.a" \
+	-Wl,-all_load -Wl,-dead_strip "-Wl,-exported_symbols_list,$exports" -Wl,-S "$out/lib/libdivecomputer.a" \
 	-install_name "@rpath/$NAME.framework/$NAME" \
 	-compatibility_version "$version" -current_version "$version" -o "$fw/$NAME"
 cp -R "$out/include/libdivecomputer" "$fw/Headers/"

@@ -13,6 +13,9 @@ obtain, rebuild and replace that library. It does not hold the apps' own code.
   `2cb509e3cf411e7b6d80835eba9684a5b7a44c69a3e6f81f5b6835f39b6a7d8b`
 - Licence: LGPL-2.1-or-later (`LICENSE`, identical to `COPYING`)
 - Modifications: none. The library is built unmodified for both platforms; there are no patches.
+- Left out when linking: the three firmware update functions `hw_ostc_device_fwupdate`, `hw_ostc3_device_fwupdate` and
+  `divesystem_idive_device_fwupdate`, which the apps never call, and the code only they reach, the library's AES code
+  among it. The build scripts do this; no source file is changed.
 
 `SHA256SUMS` lists every file. `SOURCE-OFFER.txt` is the written offer.
 

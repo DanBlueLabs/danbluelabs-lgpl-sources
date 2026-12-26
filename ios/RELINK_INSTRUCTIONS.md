@@ -11,6 +11,11 @@ system's dynamic linker loads it at run time. None of the library's code is copi
 replacement framework is therefore picked up without rebuilding anything else, provided it keeps the same install name
 and stays interface-compatible.
 
+The build leaves the library's three firmware update functions (`hw_ostc_device_fwupdate`, `hw_ostc3_device_fwupdate`,
+`divesystem_idive_device_fwupdate`) out of the list of exported functions. The app calls none of them. The linker then
+drops the code only they reach, the library's AES code among it. No source file is changed, and a replacement may export
+them.
+
 ## 1. Rebuild the framework
 
 You need macOS with Xcode, plus autoconf, automake and libtool. Run the script from the root of this repository:

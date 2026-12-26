@@ -83,12 +83,17 @@ for abi in "${ABIS[@]}"; do
 	read -r triple ccprefix <<<"$row"
 	build="$WORK/build/android/$abi"
 	rm -rf "$build" && mkdir -p "$build"
+	# Joined with &&: `set -e` has no effect in front of `||`.
 	(
-		cd "$build"
-		export CC="$TC/bin/${ccprefix}${API}-clang" AR="$TC/bin/llvm-ar" RANLIB="$TC/bin/llvm-ranlib" STRIP="$TC/bin/llvm-strip"
-		export CFLAGS="-g -O2 -ffile-prefix-map=$WORK=/libdc-work -ffile-prefix-map=$NDK=/android-ndk"
-		"$SRC/configure" --host="$triple" --prefix="$WORK/out/android/$abi" "${CFG_ARGS[@]}" >configure.log 2>&1
-		make -j4 >make.log 2>&1
+		cd "$build" &&
+		export CC="$TC/bin/${ccprefix}${API}-clang" AR="$TC/bin/llvm-ar" RANLIB="$TC/bin/llvm-ranlib" STRIP="$TC/bin/llvm-strip" &&
+		export CFLAGS="-g -O2 -ffile-prefix-map=$WORK=/libdc-work -ffile-prefix-map=$NDK=/android-ndk -ffunction-sections -fdata-sections" &&
+		export LDFLAGS="-Wl,--gc-sections" &&
+		"$SRC/configure" --host="$triple" --prefix="$WORK/out/android/$abi" "${CFG_ARGS[@]}" >configure.log 2>&1 &&
+		# The library's own export list without the firmware updates, which the app never calls. The linker drops what
+		# nothing can reach any more, the AES code among it. make takes the list as it is.
+		grep -vE '^$|_device_fwupdate$' "$SRC/src/libdivecomputer.symbols" >src/libdivecomputer.exp &&
+		make -j4 >make.log 2>&1 &&
 		make install >install.log 2>&1
 	) || die "$abi build failed; see $build/*.log"
 
