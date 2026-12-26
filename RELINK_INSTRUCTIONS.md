@@ -13,6 +13,11 @@ package. The app's own native bridge is a different shared object that names `li
 replacement `libdivecomputer.so` of the same ABI is therefore picked up without rebuilding anything else, provided it stays
 interface-compatible: `BUILD-RECIPE.json` lists, under `appImportedSymbols`, every library function the app calls.
 
+The build leaves the library's three firmware update functions (`hw_ostc_device_fwupdate`, `hw_ostc3_device_fwupdate`,
+`divesystem_idive_device_fwupdate`) out of the list of exported functions. The app calls none of them. The linker then
+drops the code only they reach, the library's AES code among it. No source file is changed, and a replacement may export
+them.
+
 ## 1. Rebuild the library
 
 ```

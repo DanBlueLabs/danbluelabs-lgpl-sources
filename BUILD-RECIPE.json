@@ -56,14 +56,21 @@
     "AR": "<ndk-toolchain>/bin/llvm-ar",
     "RANLIB": "<ndk-toolchain>/bin/llvm-ranlib",
     "STRIP": "<ndk-toolchain>/bin/llvm-strip",
-    "CFLAGS": "-g -O2 -ffile-prefix-map=$WORK=/libdc-work -ffile-prefix-map=$NDK=/android-ndk"
+    "CFLAGS": "-g -O2 -ffile-prefix-map=$WORK=/libdc-work -ffile-prefix-map=$NDK=/android-ndk -ffunction-sections -fdata-sections",
+    "LDFLAGS": "-Wl,--gc-sections"
   },
+  "exportsLeftOut": [
+    "hw_ostc_device_fwupdate",
+    "hw_ostc3_device_fwupdate",
+    "divesystem_idive_device_fwupdate"
+  ],
   "prepare": [
     "write the library commit into <source>/revision",
     "autoreconf --install --force (once, in the unpacked source; the archive carries no generated configure script; needs autoconf, automake and libtool)"
   ],
   "steps": [
     "configure",
+    "write src/libdivecomputer.symbols without the functions of exportsLeftOut to <build>/src/libdivecomputer.exp",
     "make",
     "make install"
   ],
@@ -115,12 +122,12 @@
   ],
   "referenceBuilds": [
     {
-      "label": "macOS NDK host toolchain; configure generated with autoconf 2.73, automake 1.19, libtool 2.6.2",
+      "label": "macOS NDK host toolchain; configure generated with autoconf 2.73, automake 1.20, libtool 2.6.2",
       "strippedSha256": {
-        "arm64-v8a": "5cefe15270a827a833599ff58db2128f72a4954974faeb8226e6c314edfa5184",
-        "armeabi-v7a": "bd858d582ee2cea94952b22330555f118761eed56206052d92da8b17cdccb556",
-        "x86_64": "625d604be879f298a9410344925cb77d1824dcee8b9ff03b72cbf3cc98edd187",
-        "x86": "9d9d0d319a8df014bde5a66fd8176340e424094d671b027030b5a3a8db9cf6a2"
+        "arm64-v8a": "e095af9502e8cf73d48442776d88045299204d5dd52252afb78a1b68ec03e25c",
+        "armeabi-v7a": "8ed6d8617d56571ce71dd8032084fb139e0c9083e63e1c3296959a7d20089e7a",
+        "x86_64": "0e0e853171ae45c0d6132149ee1de8a2024c9840231989376407e489aa8be323",
+        "x86": "cfc0a746fe32eee26e2691c07c2ecadbc607d53ea41d7728a6b45bcd405b6949"
       }
     }
   ],
@@ -147,15 +154,18 @@
     "linkArgs": [
       "-dynamiclib",
       "-Wl,-all_load",
+      "-Wl,-dead_strip",
+      "-Wl,-exported_symbols_list,$exports",
       "-Wl,-S"
     ],
+    "exports": "src/libdivecomputer.symbols without the functions of exportsLeftOut, each name with a leading _",
     "output": {
       "file": "<work>/out/ios_arm64/libdivecomputer.framework",
       "packagedAs": "Frameworks/libdivecomputer.framework"
     },
     "linking": "dynamic: the app's binary names @rpath/libdivecomputer.framework/libdivecomputer and defines no library function",
     "referenceBuild": {
-      "unsignedBinarySha256": "19d41fcadf82dd1c7b823a3a89de2a83ef9fe20ae73aa29e8325c99c37db7ac9"
+      "unsignedBinarySha256": "3bde09af16e619846c0d67c9e2f3cf9955b7e0f92cc71c66dd7cb04ba75e4d4f"
     },
     "referenceNote": "The framework binary before Xcode signs it. The SDK version is written into it, so another Xcode version gives other bytes from the same source."
   }

@@ -15,13 +15,13 @@
   "files": [
     {
       "path": "BUILD-FROM-BUNDLE.sh",
-      "sha256": "0ea49d933416ca0f212af1ca50dae4f51778f2469d7ecfbb46e6f526a0a6dd5a",
-      "size": 6573
+      "sha256": "c905f03475a494595b038c40f71a262186f47009a05683797ef4eb6ad44d47c9",
+      "size": 7019
     },
     {
       "path": "BUILD-RECIPE.json",
-      "sha256": "9f5f55be39fdf57b682061f75be06441f0e091817a1c2eb1da002417d19a8c41",
-      "size": 5699
+      "sha256": "f1097002f7cfff9d72c88a5d83fdad801c6afb2035fdb7a68b8d5e7c64a94ffc",
+      "size": 6200
     },
     {
       "path": "COPYING",
@@ -40,13 +40,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "a32fe471f07bae7aec959c01218fdea1d500b174be3235bfc9f79235204ba833",
-      "size": 2048
+      "sha256": "6f6b41781c228751e645b0335a0fc98311818fa9fd8f65e274092984ef6a500d",
+      "size": 2351
     },
     {
       "path": "RELINK_INSTRUCTIONS.md",
-      "sha256": "3475efb937d494de31a7d68e55318b4961a02ebcdb26e83dd0a7afade4e47ea7",
-      "size": 3871
+      "sha256": "a92295719dc60cceae128516b641eba8a1f7183a2add0be492d64c27d1b870fc",
+      "size": 4237
     },
     {
       "path": "SOURCE-OFFER.txt",
@@ -55,18 +55,18 @@
     },
     {
       "path": "ios/BUILD-FROM-BUNDLE-ios.sh",
-      "sha256": "5139e2ae966e4ed54c2c36fafe9cf86248db9fa4a3816e5a4b4e9dd2fdc40405",
-      "size": 4073
+      "sha256": "b6b7c3f596f7d8f4638c0276bbf0b8cb4409620f09bd5b51fb0ad639c7a26cf8",
+      "size": 4414
     },
     {
       "path": "ios/README.md",
-      "sha256": "89900c21737035c402b70a0b389eddb760977fdbffd0f7e8e4d853bf0739583f",
+      "sha256": "f952c128bbfeb7132cffd6e4c1eede743db60ec94478f57d9f6cbd1f04f57611",
       "size": 1426
     },
     {
       "path": "ios/RELINK_INSTRUCTIONS.md",
-      "sha256": "4274adb91735a98eb2122a1bcdd6bc13ce707762ea4404c818beb726bdc3bfe5",
-      "size": 2496
+      "sha256": "8c9a5bc3352e8f2aa059f20f8044271c2cb1406b827d364a9a472a74d8775050",
+      "size": 2862
     },
     {
       "path": "source/libdivecomputer-0.9.0-94-g0194f09d91c8.tar.gz",

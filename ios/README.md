@@ -17,7 +17,7 @@ the limits Apple's signing sets; `RELINK_INSTRUCTIONS.md` lists them.
 |---|---|
 | Library | `v0.9.0-94-g0194f09d91c8`, commit `0194f09d91c850b18480e73a9fa7b276c926043c`, no changes |
 | Built with | Xcode 27.3 (27C47), iOS SDK 27.3, minimum iOS 16.0, arm64 |
-| SHA-256 of the framework binary, before signing | `19d41fcadf82dd1c7b823a3a89de2a83ef9fe20ae73aa29e8325c99c37db7ac9` |
+| SHA-256 of the framework binary, before signing | `3bde09af16e619846c0d67c9e2f3cf9955b7e0f92cc71c66dd7cb04ba75e4d4f` |
 
 The binary in the installed app has other bytes, because Xcode adds a signature when it embeds the framework. To
 compare one, remove the signature of a copy first: `codesign --remove-signature <copy>`. Another Xcode or SDK version
